@@ -1,24 +1,21 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Rythamo",
+  title: "About",
   description:
-    "Learn about Rythamo (Rythamo 8055) — a full-stack developer, open-source contributor, and creative technologist.",
+    "About Rythamo (Rythamo 8055) — full-stack developer building things for the web.",
   alternates: { canonical: "https://rythamo.vercel.app/about" },
 };
 
 export default function AboutPage() {
   return (
-    <section className="px-6 py-32">
-      <div className="mx-auto max-w-3xl">
-        <span className="mb-4 block font-mono text-xs tracking-[0.3em] text-muted uppercase">
-          About
-        </span>
-        <h1 className="mb-8 text-4xl font-bold tracking-tight md:text-6xl">
-          Rythamo
+    <section className="px-6 py-24 md:py-32">
+      <div className="mx-auto max-w-2xl">
+        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+          About me
         </h1>
 
-        <div className="space-y-6 text-sm leading-relaxed text-muted">
+        <div className="mt-8 space-y-5 text-[15px] leading-[1.7] text-muted">
           <p>
             Also known as <span className="text-foreground">Rythamo 8055</span>{" "}
             or simply <span className="text-foreground">Ry</span>. Developer who
@@ -34,18 +31,16 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 gap-px bg-white/10">
+        <div className="mt-14 grid grid-cols-2 gap-px bg-white/10">
           {[
             { l: "Location", v: "Earth" },
             { l: "Focus", v: "Full-Stack" },
             { l: "Stack", v: "React / Node" },
             { l: "Status", v: "Open to work" },
           ].map((item) => (
-            <div key={item.l} className="bg-black p-6">
-              <div className="font-mono text-[10px] tracking-wider text-muted uppercase">
-                {item.l}
-              </div>
-              <div className="mt-2 text-sm font-bold">{item.v}</div>
+            <div key={item.l} className="bg-black p-5">
+              <div className="text-[11px] text-dim">{item.l}</div>
+              <div className="mt-1 text-sm font-semibold">{item.v}</div>
             </div>
           ))}
         </div>

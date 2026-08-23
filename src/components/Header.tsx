@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/projects", label: "Projects" },
+  { href: "/projects", label: "Work" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -23,21 +23,22 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "border-b border-white/10 bg-black/80 backdrop-blur-md" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? "border-b border-white/10 bg-black/90 backdrop-blur-sm" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-        <Link href="/" className="text-lg font-bold tracking-tight">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 md:py-5">
+        <Link href="/" className="text-base font-bold tracking-tight">
           Rythamo
         </Link>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        {/* Desktop */}
+        <ul className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="font-mono text-[11px] tracking-wider text-muted uppercase transition-colors hover:text-white"
+                className="text-[13px] text-muted transition-colors hover:text-foreground"
               >
                 {link.label}
               </Link>
@@ -48,21 +49,24 @@ export default function Header() {
               href="https://github.com/rythamo"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-white/20 px-4 py-2 font-mono text-[11px] tracking-wider text-white uppercase transition-all hover:bg-white hover:text-black"
+              className="rounded-full border border-white/20 px-4 py-1.5 text-[12px] text-foreground transition-all hover:bg-white hover:text-black"
             >
               GitHub
             </Link>
           </li>
         </ul>
 
+        {/* Mobile toggle — 44px touch target */}
         <button
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          className="flex h-11 w-11 items-center justify-center md:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
-          <span className={`block h-px w-5 bg-white transition-all duration-300 ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
-          <span className={`block h-px w-5 bg-white transition-all duration-300 ${open ? "opacity-0" : ""}`} />
-          <span className={`block h-px w-5 bg-white transition-all duration-300 ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
+          <div className="flex flex-col gap-[5px]">
+            <span className={`block h-px w-5 bg-foreground transition-all duration-300 ${open ? "translate-y-[3px] rotate-45" : ""}`} />
+            <span className={`block h-px w-5 bg-foreground transition-all duration-300 ${open ? "opacity-0" : ""}`} />
+            <span className={`block h-px w-5 bg-foreground transition-all duration-300 ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
+          </div>
         </button>
       </nav>
 
@@ -72,26 +76,42 @@ export default function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden border-t border-white/10 bg-black/95 backdrop-blur-md md:hidden"
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-t border-white/10 bg-black md:hidden"
           >
-            <div className="flex flex-col gap-1 px-6 py-6">
+            <div className="flex flex-col px-6 py-4">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
-                  initial={{ opacity: 0, x: -10 }}
+                  initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
+                  transition={{ delay: i * 0.04 }}
                 >
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block px-4 py-3 font-mono text-sm tracking-wider text-muted uppercase transition-colors hover:text-white"
+                    className="block py-3 text-sm text-muted transition-colors hover:text-foreground"
                   >
                     {link.label}
                   </Link>
                 </motion.div>
               ))}
+              <motion.div
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.16 }}
+                className="mt-2 border-t border-white/10 pt-4"
+              >
+                <Link
+                  href="https://github.com/rythamo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="block py-3 text-sm text-muted transition-colors hover:text-foreground"
+                >
+                  GitHub
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
         )}

@@ -22,23 +22,19 @@ const siteUrl = "https://rythamo.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Rythamo | Developer, Creator & Tech Enthusiast",
-    template: "%s | Rythamo",
+    default: "Rythamo — Developer",
+    template: "%s — Rythamo",
   },
   description:
-    "Rythamo (Rythamo 8055) — Full-stack developer, open-source contributor, and creative technologist. Explore projects, skills, and creative work by Rythamo.",
+    "Rythamo (Rythamo 8055) — Full-stack developer building things for the web. Clean code, sharp interfaces, open source.",
   keywords: [
     "Rythamo",
     "Rythamo 8055",
     "ry",
     "Rythamo developer",
-    "Rythamo portfolio",
     "full stack developer",
     "web developer",
     "open source",
-    "creative technologist",
-    "Rythamo projects",
-    "Rythamo GitHub",
   ],
   authors: [{ name: "Rythamo" }],
   creator: "Rythamo",
@@ -48,23 +44,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Rythamo",
-    title: "Rythamo | Developer, Creator & Tech Enthusiast",
+    title: "Rythamo — Developer",
     description:
-      "Full-stack developer, open-source contributor, and creative technologist. Explore projects, skills, and creative work by Rythamo.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Rythamo — Developer Portfolio",
-      },
-    ],
+      "Full-stack developer building things for the web. Clean code, sharp interfaces, open source.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Rythamo" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rythamo | Developer, Creator & Tech Enthusiast",
-    description:
-      "Full-stack developer, open-source contributor, and creative technologist.",
+    title: "Rythamo — Developer",
+    description: "Full-stack developer building things for the web.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -78,16 +66,14 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: siteUrl,
-  },
+  alternates: { canonical: siteUrl },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <head>
         <script
@@ -100,24 +86,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               alternateName: ["Rythamo 8055", "ry"],
               url: siteUrl,
               jobTitle: "Full-Stack Developer",
-              description:
-                "Full-stack developer, open-source contributor, and creative technologist.",
               sameAs: ["https://github.com/rythamo"],
               knowsAbout: [
-                "Web Development",
-                "Full-Stack Development",
-                "React",
-                "Next.js",
-                "TypeScript",
-                "Node.js",
-                "Three.js",
-                "Open Source",
+                "Web Development", "React", "Next.js",
+                "TypeScript", "Node.js", "Three.js", "Open Source",
               ],
             }),
           }}
         />
       </head>
-      <body className="noise min-h-full flex flex-col">
+      <body className="noise min-h-screen flex flex-col">
         <LoadingScreen />
         <ScrollProgress />
         <CustomCursor />

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Projects by Rythamo",
+  title: "Work",
   description:
-    "Explore projects built by Rythamo (Rythamo 8055) — full-stack web applications, open-source tools, and creative experiments.",
+    "Projects built by Rythamo (Rythamo 8055) — full-stack web applications, open-source tools, creative experiments.",
   alternates: { canonical: "https://rythamo.vercel.app/projects" },
 };
 
@@ -18,36 +18,28 @@ const projects = [
 
 export default function ProjectsPage() {
   return (
-    <section className="px-6 py-32">
+    <section className="px-6 py-24 md:py-32">
       <div className="mx-auto max-w-5xl">
-        <span className="mb-4 block font-mono text-xs tracking-[0.3em] text-muted uppercase">
-          Work
-        </span>
-        <h1 className="mb-16 text-4xl font-bold tracking-tight md:text-5xl">
-          All projects.
+        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+          All work
         </h1>
 
-        <div className="space-y-0">
+        <div className="mt-10">
           {projects.map((p, i) => (
             <div
               key={p.title}
-              className="group border-t border-white/10 py-8 transition-colors hover:border-white/20"
+              className="border-t border-white/10 py-6 md:py-8"
             >
-              <div className="flex items-start justify-between gap-8">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                 <div className="flex-1">
-                  <div className="mb-2 flex items-center gap-3">
-                    <span className="font-mono text-xs text-muted">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h2 className="text-lg font-bold tracking-tight">{p.title}</h2>
-                  </div>
-                  <p className="ml-8 text-sm text-muted">{p.desc}</p>
+                  <h2 className="text-base font-bold">{p.title}</h2>
+                  <p className="mt-1 max-w-md text-sm text-muted">{p.desc}</p>
                 </div>
-                <div className="hidden gap-2 md:flex">
+                <div className="flex flex-wrap gap-2">
                   {p.tags.map((t) => (
                     <span
                       key={t}
-                      className="border border-white/10 px-2 py-1 font-mono text-[10px] tracking-wider text-muted uppercase"
+                      className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] text-dim"
                     >
                       {t}
                     </span>
