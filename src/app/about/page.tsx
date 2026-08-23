@@ -3,59 +3,49 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Rythamo",
   description:
-    "Learn about Rythamo (Rythamo 8055) — a full-stack developer, open-source contributor, and creative technologist building for the web.",
-  alternates: {
-    canonical: "https://rythamo.vercel.app/about",
-  },
+    "Learn about Rythamo (Rythamo 8055) — a full-stack developer, open-source contributor, and creative technologist.",
+  alternates: { canonical: "https://rythamo.vercel.app/about" },
 };
 
 export default function AboutPage() {
   return (
     <section className="px-6 py-32">
       <div className="mx-auto max-w-3xl">
-        <span className="mb-4 block text-sm font-medium tracking-widest text-accent-light uppercase">
+        <span className="mb-4 block font-mono text-xs tracking-[0.3em] text-muted uppercase">
           About
         </span>
-        <h1 className="mb-8 text-4xl font-bold md:text-5xl">
-          About <span className="gradient-text">Rythamo</span>
+        <h1 className="mb-8 text-4xl font-bold tracking-tight md:text-6xl">
+          Rythamo
         </h1>
 
-        <div className="space-y-6 text-lg text-muted leading-relaxed">
+        <div className="space-y-6 text-sm leading-relaxed text-muted">
           <p>
-            Hey! I&apos;m <span className="font-semibold text-foreground">Rythamo</span> —
-            also known as <span className="font-semibold text-foreground">Rythamo 8055</span> or
-            simply <span className="font-semibold text-foreground">Ry</span>. I&apos;m a developer
-            who loves building things for the web.
+            Also known as <span className="text-foreground">Rythamo 8055</span>{" "}
+            or simply <span className="text-foreground">Ry</span>. Developer who
+            loves building things for the web.
           </p>
           <p>
-            My journey in tech started with curiosity and turned into a passion
-            for creating elegant, performant applications. I work across the
-            full stack — from designing intuitive interfaces to architecting
-            scalable backends.
+            Started with curiosity. Turned into obsession. I work across the full
+            stack — from pixel-perfect interfaces to scalable backends.
           </p>
           <p>
-            I believe in writing clean, maintainable code and contributing to
-            open-source projects that help the community. Every project is an
-            opportunity to learn something new and push the boundaries of
-            what&apos;s possible on the web.
-          </p>
-          <p>
-            When I&apos;m not coding, you&apos;ll find me exploring new technologies,
-            experimenting with creative coding and Three.js, and sharing what
-            I learn with others.
+            Clean code. Sharp design. Things that just work. When not shipping
+            code, exploring new tech and contributing to open source.
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 gap-6">
+        <div className="mt-16 grid grid-cols-2 gap-px bg-white/10">
           {[
-            { label: "Location", value: "Earth" },
-            { label: "Focus", value: "Full-Stack Web" },
-            { label: "Languages", value: "EN, Code" },
-            { label: "Status", value: "Open to work" },
+            { l: "Location", v: "Earth" },
+            { l: "Focus", v: "Full-Stack" },
+            { l: "Stack", v: "React / Node" },
+            { l: "Status", v: "Open to work" },
           ].map((item) => (
-            <div key={item.label} className="rounded-xl border border-border bg-card p-4">
-              <div className="text-xs text-muted">{item.label}</div>
-              <div className="mt-1 text-sm font-semibold">{item.value}</div>
+            <div key={item.l} className="bg-black p-6">
+              <div className="font-mono text-[10px] tracking-wider text-muted uppercase">
+                {item.l}
+              </div>
+              <div className="mt-2 text-sm font-bold">{item.v}</div>
             </div>
           ))}
         </div>

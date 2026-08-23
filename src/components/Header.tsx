@@ -12,7 +12,7 @@ const navLinks = [
 ];
 
 export default function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -24,108 +24,74 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "border-b border-border/50 bg-background/60 backdrop-blur-xl"
-          : "bg-transparent"
+        scrolled ? "border-b border-white/10 bg-black/80 backdrop-blur-md" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="group relative">
-          <span className="text-xl font-bold tracking-tight gradient-text">
-            Rythamo
-          </span>
+      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+        <Link href="/" className="text-lg font-bold tracking-tight">
+          Rythamo
         </Link>
 
-        {/* Desktop nav */}
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="relative rounded-lg px-4 py-2 text-sm text-muted transition-colors hover:text-foreground"
+                className="font-mono text-[11px] tracking-wider text-muted uppercase transition-colors hover:text-white"
               >
                 {link.label}
               </Link>
             </li>
           ))}
-          <li className="ml-4">
+          <li>
             <Link
               href="https://github.com/rythamo"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl bg-accent/10 px-5 py-2.5 text-sm font-medium text-accent-light backdrop-blur-sm transition-all hover:bg-accent/20 hover:shadow-lg hover:shadow-accent/10"
+              className="border border-white/20 px-4 py-2 font-mono text-[11px] tracking-wider text-white uppercase transition-all hover:bg-white hover:text-black"
             >
               GitHub
             </Link>
           </li>
         </ul>
 
-        {/* Mobile toggle */}
         <button
-          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
-          <span
-            className={`block h-0.5 w-5 bg-foreground transition-all duration-300 ${
-              mobileOpen ? "translate-y-1 rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`block h-0.5 w-5 bg-foreground transition-all duration-300 ${
-              mobileOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`block h-0.5 w-5 bg-foreground transition-all duration-300 ${
-              mobileOpen ? "-translate-y-1 -rotate-45" : ""
-            }`}
-          />
+          <span className={`block h-px w-5 bg-white transition-all duration-300 ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
+          <span className={`block h-px w-5 bg-white transition-all duration-300 ${open ? "opacity-0" : ""}`} />
+          <span className={`block h-px w-5 bg-white transition-all duration-300 ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
         </button>
       </nav>
 
-      {/* Mobile menu */}
       <AnimatePresence>
-        {mobileOpen && (
+        {open && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden border-t border-border/50 bg-background/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-white/10 bg-black/95 backdrop-blur-md md:hidden"
           >
-            <div className="flex flex-col gap-2 px-6 py-6">
+            <div className="flex flex-col gap-1 px-6 py-6">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
                   <Link
                     href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-4 py-3 text-muted transition-colors hover:bg-accent/5 hover:text-foreground"
+                    onClick={() => setOpen(false)}
+                    className="block px-4 py-3 font-mono text-sm tracking-wider text-muted uppercase transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
                 </motion.div>
               ))}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
-              >
-                <Link
-                  href="https://github.com/rythamo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="mt-2 block rounded-xl bg-accent/10 px-4 py-3 text-center text-sm font-medium text-accent-light"
-                >
-                  GitHub
-                </Link>
-              </motion.div>
             </div>
           </motion.div>
         )}

@@ -7,8 +7,8 @@ export default function LoadingScreen() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2200);
-    return () => clearTimeout(timer);
+    const t = setTimeout(() => setLoading(false), 2000);
+    return () => clearTimeout(t);
   }, []);
 
   return (
@@ -17,21 +17,26 @@ export default function LoadingScreen() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background"
+          transition={{ duration: 0.6 }}
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-black"
         >
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className="flex flex-col items-center gap-6"
+            className="flex flex-col items-center gap-4"
           >
-            <div className="text-5xl font-bold gradient-text">Rythamo</div>
-            <div className="flex gap-2">
-              <div className="loader-dot h-2 w-2 rounded-full bg-accent" />
-              <div className="loader-dot h-2 w-2 rounded-full bg-accent" />
-              <div className="loader-dot h-2 w-2 rounded-full bg-accent" />
-            </div>
+            <div className="text-3xl font-bold tracking-tighter">RYTHAMO</div>
+            <svg width="40" height="1" viewBox="0 0 40 1">
+              <motion.line
+                x1="0" y1="0.5" x2="40" y2="0.5"
+                stroke="white"
+                strokeWidth="1"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 1.5, ease: "easeInOut" }}
+              />
+            </svg>
           </motion.div>
         </motion.div>
       )}

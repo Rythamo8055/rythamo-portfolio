@@ -3,34 +3,18 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
-const stats = [
-  { value: "50+", label: "Projects Built" },
-  { value: "1K+", label: "GitHub Contributions" },
-  { value: "3+", label: "Years Coding" },
-  { value: "10+", label: "Technologies" },
+const timeline = [
+  { year: "2021", text: "First line of code" },
+  { year: "2022", text: "Full-stack obsession" },
+  { year: "2023", text: "Open source contributor" },
+  { year: "2024", text: "Creative coding + Three.js" },
 ];
 
-const timeline = [
-  {
-    year: "2021",
-    title: "Started Coding",
-    description: "Wrote my first line of code and fell in love with building things.",
-  },
-  {
-    year: "2022",
-    title: "Full-Stack Journey",
-    description: "Dove deep into React, Node.js, and modern web development.",
-  },
-  {
-    year: "2023",
-    title: "Open Source",
-    description: "Started contributing to open source projects and building tools.",
-  },
-  {
-    year: "2024",
-    title: "Creative Coding",
-    description: "Exploring Three.js, generative art, and interactive experiences.",
-  },
+const stats = [
+  { n: "50+", l: "Projects" },
+  { n: "1K+", l: "Commits" },
+  { n: "3+", l: "Years" },
+  { n: "10+", l: "Tech" },
 ];
 
 export default function About() {
@@ -39,83 +23,85 @@ export default function About() {
 
   return (
     <section className="relative px-6 py-32" ref={ref}>
-      {/* Section header */}
       <div className="mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-        >
-          <span className="mb-4 block text-sm font-medium tracking-widest text-accent-light uppercase">
-            About
-          </span>
-          <h2 className="mb-6 text-4xl font-bold md:text-5xl">
-            The person behind{" "}
-            <span className="gradient-text">Rythamo</span>
-          </h2>
-          <p className="mb-16 max-w-2xl text-lg text-muted leading-relaxed">
-            Developer, creator, and relentless tinkerer. I turn caffeine into
-            code and ideas into reality. Also known as{" "}
-            <span className="font-semibold text-foreground">Rythamo 8055</span>{" "}
-            or simply <span className="font-semibold text-foreground">Ry</span>.
-          </p>
-        </motion.div>
-
-        {/* Stats row */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-20 grid grid-cols-2 gap-6 md:grid-cols-4"
-        >
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-              className="rounded-2xl border border-border bg-card p-6 text-center glow-sm"
+        <div className="grid gap-16 lg:grid-cols-2">
+          <div>
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={isInView ? { opacity: 1 } : {}}
+              transition={{ duration: 0.8 }}
+              className="mb-4 block font-mono text-xs tracking-[0.3em] text-muted uppercase"
             >
-              <div className="mb-1 text-3xl font-bold gradient-text md:text-4xl">
-                {stat.value}
-              </div>
-              <div className="text-sm text-muted">{stat.label}</div>
+              About
+            </motion.span>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="mb-8 text-4xl font-bold leading-tight tracking-tight md:text-5xl"
+            >
+              The person
+              <br />
+              behind the name.
+            </motion.h2>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="mb-12 space-y-4 text-sm leading-relaxed text-muted"
+            >
+              <p>
+                Developer. Creator. Relentless tinkerer. I turn ideas into
+                things that exist on the internet.
+              </p>
+              <p>
+                I care about clean code, sharp interfaces, and things that
+                just work. When I am not shipping code, I am exploring new
+                tech and contributing to open source.
+              </p>
             </motion.div>
-          ))}
-        </motion.div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-accent/50 via-accent/20 to-transparent md:left-1/2" />
-
-          {timeline.map((item, i) => (
             <motion.div
-              key={item.year}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.4 + i * 0.15 }}
-              className={`relative mb-12 flex items-center ${
-                i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-              } flex-col md:gap-8`}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="grid grid-cols-4 gap-4 border-t border-white/10 pt-8"
             >
-              {/* Dot on timeline */}
-              <div className="absolute left-4 h-3 w-3 rounded-full border-2 border-accent bg-background md:left-1/2 md:-translate-x-1/2" />
+              {stats.map((s) => (
+                <div key={s.l}>
+                  <div className="text-2xl font-bold md:text-3xl">{s.n}</div>
+                  <div className="mt-1 font-mono text-[10px] tracking-wider text-muted uppercase">
+                    {s.l}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
 
-              {/* Content card */}
-              <div
-                className={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${
-                  i % 2 === 0 ? "md:text-right md:pr-8" : "md:text-left md:pl-8"
-                }`}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="relative border-l border-white/10 pl-8"
+          >
+            {timeline.map((item, i) => (
+              <motion.div
+                key={item.year}
+                initial={{ opacity: 0, x: 20 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.5 + i * 0.15 }}
+                className="relative mb-10 last:mb-0"
               >
-                <span className="mb-1 block text-sm font-bold text-accent-light">
+                <div className="absolute -left-[33px] top-1 h-2 w-2 rounded-full bg-white" />
+                <span className="font-mono text-xs tracking-wider text-muted">
                   {item.year}
                 </span>
-                <h3 className="mb-2 text-lg font-semibold">{item.title}</h3>
-                <p className="text-sm text-muted">{item.description}</p>
-              </div>
-            </motion.div>
-          ))}
+                <p className="mt-1 text-sm">{item.text}</p>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>

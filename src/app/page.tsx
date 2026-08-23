@@ -4,6 +4,7 @@ import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import Marquee from "@/components/Marquee";
+import SectionDividerSVG from "@/components/svg/SectionDividerSVG";
 
 export default function Home() {
   return (
@@ -11,11 +12,11 @@ export default function Home() {
       <Hero />
       <Marquee />
       <About />
-      <div className="section-divider mx-6" />
+      <SectionDividerSVG />
       <Projects />
-      <div className="section-divider mx-6" />
+      <SectionDividerSVG />
       <Skills />
-      <div className="section-divider mx-6" />
+      <SectionDividerSVG />
       <Contact />
     </>
   );
