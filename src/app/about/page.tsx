@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <section className="px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-2xl">
-        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+    <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16">
+      <div className="mx-auto max-w-3xl">
+        <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
           About me
         </h1>
 
-        <div className="mt-8 space-y-5 text-[15px] leading-[1.7] text-muted">
+        <div className="mt-10 space-y-6 text-lg leading-[1.8] text-muted">
           <p>
             Also known as <span className="text-foreground">Rythamo 8055</span>{" "}
             or simply <span className="text-foreground">Ry</span>. Developer who
@@ -31,16 +31,16 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-px bg-white/10">
+        <div className="mt-16 grid grid-cols-2 gap-px bg-white/10">
           {[
             { l: "Location", v: "Earth" },
             { l: "Focus", v: "Full-Stack" },
             { l: "Stack", v: "React / Node" },
             { l: "Status", v: "Open to work" },
           ].map((item) => (
-            <div key={item.l} className="bg-black p-5">
-              <div className="text-[11px] text-dim">{item.l}</div>
-              <div className="mt-1 text-sm font-semibold">{item.v}</div>
+            <div key={item.l} className="bg-black p-6">
+              <div className="text-xs text-dim">{item.l}</div>
+              <div className="mt-2 text-base font-semibold">{item.v}</div>
             </div>
           ))}
         </div>

@@ -18,28 +18,28 @@ const projects = [
 
 export default function ProjectsPage() {
   return (
-    <section className="px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-5xl">
-        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+    <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16">
+      <div className="mx-auto max-w-7xl">
+        <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
           All work
         </h1>
 
-        <div className="mt-10">
-          {projects.map((p, i) => (
+        <div className="mt-10 md:mt-14">
+          {projects.map((p) => (
             <div
               key={p.title}
-              className="border-t border-white/10 py-6 md:py-8"
+              className="border-t border-white/10 py-8 md:py-10"
             >
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
                 <div className="flex-1">
-                  <h2 className="text-base font-bold">{p.title}</h2>
-                  <p className="mt-1 max-w-md text-sm text-muted">{p.desc}</p>
+                  <h2 className="text-xl font-bold md:text-2xl">{p.title}</h2>
+                  <p className="mt-2 max-w-lg text-base text-muted">{p.desc}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {p.tags.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] text-dim"
+                      className="rounded-full border border-white/10 px-3 py-1 text-xs text-dim"
                     >
                       {t}
                     </span>

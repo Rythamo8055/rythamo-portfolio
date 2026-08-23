@@ -22,13 +22,13 @@ export default function Skills() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="px-6 py-24 md:py-32" ref={ref}>
-      <div className="mx-auto max-w-5xl">
+    <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16" ref={ref}>
+      <div className="mx-auto max-w-7xl">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-3xl font-bold tracking-tight md:text-4xl"
+          className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl"
         >
           Skills
         </motion.h2>
@@ -37,12 +37,11 @@ export default function Skills() {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-3 max-w-md text-[15px] text-muted"
+          className="mt-4 max-w-lg text-lg text-muted"
         >
           Technologies I use to build things.
         </motion.p>
 
-        {/* Scrollable SVG path */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
@@ -52,8 +51,7 @@ export default function Skills() {
           <ScrollablePath />
         </motion.div>
 
-        {/* Skill bars — 2-col on mobile, consistent */}
-        <div className="grid gap-x-12 gap-y-5 sm:grid-cols-2">
+        <div className="grid gap-x-16 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill, i) => (
             <motion.div
               key={skill.name}
@@ -61,9 +59,9 @@ export default function Skills() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.4, delay: 0.3 + i * 0.05 }}
             >
-              <div className="mb-1.5 flex items-baseline justify-between">
-                <span className="text-sm">{skill.name}</span>
-                <span className="text-xs text-dim">{skill.level}%</span>
+              <div className="mb-2 flex items-baseline justify-between">
+                <span className="text-base">{skill.name}</span>
+                <span className="text-sm text-dim">{skill.level}%</span>
               </div>
               <div className="h-px w-full bg-white/10">
                 <motion.div

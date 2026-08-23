@@ -25,25 +25,26 @@ export default function About() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="px-6 py-24 md:py-32" ref={ref}>
-      <div className="mx-auto max-w-5xl">
-        <div className="grid gap-12 md:gap-16 lg:grid-cols-2">
-          {/* Left: text follows F-pattern — heading then body */}
-          <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6 }}
-              className="text-3xl font-bold leading-tight tracking-tight md:text-4xl"
-            >
-              About me
-            </motion.h2>
+    <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16" ref={ref}>
+      <div className="mx-auto max-w-7xl">
+        {/* Poster layout — heading takes full width */}
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl"
+        >
+          About me
+        </motion.h2>
 
+        <div className="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+          {/* Left: text — large, readable */}
+          <div>
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="mt-6 max-w-md space-y-4 text-[15px] leading-[1.7] text-muted"
+              className="max-w-xl space-y-5 text-lg leading-[1.8] text-muted"
             >
               <p>
                 Developer, creator, and relentless tinkerer. I turn ideas
@@ -56,17 +57,17 @@ export default function About() {
               </p>
             </motion.div>
 
-            {/* Stats row */}
+            {/* Stats */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4"
+              className="mt-12 grid grid-cols-2 gap-8 sm:grid-cols-4"
             >
               {stats.map((s) => (
                 <div key={s.l}>
-                  <div className="text-2xl font-bold">{s.n}</div>
-                  <div className="mt-1 text-xs text-muted">{s.l}</div>
+                  <div className="text-3xl font-bold md:text-4xl">{s.n}</div>
+                  <div className="mt-1 text-sm text-dim">{s.l}</div>
                 </div>
               ))}
             </motion.div>
@@ -82,17 +83,17 @@ export default function About() {
               <AbstractOrb />
             </motion.div>
 
-            <div className="w-full max-w-xs">
+            <div className="w-full max-w-sm">
               {timeline.map((item, i) => (
                 <motion.div
                   key={item.year}
                   initial={{ opacity: 0, x: 15 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
                   transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
-                  className="flex items-baseline gap-4 border-t border-white/10 py-4"
+                  className="flex items-baseline gap-5 border-t border-white/10 py-5"
                 >
-                  <span className="text-xs text-dim">{item.year}</span>
-                  <span className="text-sm">{item.text}</span>
+                  <span className="text-sm text-dim">{item.year}</span>
+                  <span className="text-base">{item.text}</span>
                 </motion.div>
               ))}
               <div className="border-t border-white/10" />
