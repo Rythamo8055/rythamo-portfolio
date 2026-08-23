@@ -90,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="noise min-h-screen flex flex-col">
+        <div className="vignette" aria-hidden="true" />
         <LoadingScreen />
         <ScrollProgress />
         <CustomCursor />

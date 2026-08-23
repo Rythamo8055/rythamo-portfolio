@@ -53,3 +53,20 @@ body {
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: #000; }
 ::-webkit-scrollbar-thumb { background: #333; }
+
+/* ── Kage-style vignette (readability scrim, monochrome) ── */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: radial-gradient(125% 95% at 50% 42%, transparent 42%, rgba(0,0,0,.55) 100%);
+}
+
+/* ── Rail active state driven by IntersectionObserver ── */
+.rail-dot { display:block; height:1px; width:14px; background:rgba(255,255,255,.25); transition:all .3s; }
+a[data-rail].on .rail-dot { width:22px; background:#fff; }
+
+/* ── Kage cursor swell ── */
+#cursor-dot { transition: width .3s, height .3s, background-color .3s, border-color .3s, margin .3s; }
+#cursor-dot.act { width: 44px; height: 44px; margin-left: -19px; margin-top: -19px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.75); }

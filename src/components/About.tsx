@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import dynamic from "next/dynamic";
+import MaskWords from "@/components/MaskWords";
 
 const AbstractOrb = dynamic(() => import("@/components/svg/AbstractOrb"), { ssr: false });
 
@@ -28,14 +29,9 @@ export default function About() {
     <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16" ref={ref}>
       <div className="mx-auto max-w-7xl">
         {/* Poster layout — heading takes full width */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl"
-        >
-          About me
-        </motion.h2>
+        <h2 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
+          <MaskWords text="About me" />
+        </h2>
 
         <div className="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           {/* Left: text — large, readable */}

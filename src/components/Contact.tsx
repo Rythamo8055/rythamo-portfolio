@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import MaskWords from "@/components/MaskWords";
 
 const ContactSVG = dynamic(() => import("@/components/svg/ContactSVG"), { ssr: false });
 
@@ -27,14 +28,9 @@ export default function Contact() {
       <ContactSVG />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl"
-        >
-          Get in touch
-        </motion.h2>
+        <h2 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+          <MaskWords text="Get in touch" />
+        </h2>
 
         <motion.p
           initial={{ opacity: 0 }}

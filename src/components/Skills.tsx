@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import dynamic from "next/dynamic";
+import MaskWords from "@/components/MaskWords";
 
 const ScrollablePath = dynamic(() => import("@/components/svg/ScrollablePath"), { ssr: false });
 
@@ -24,14 +25,9 @@ export default function Skills() {
   return (
     <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16" ref={ref}>
       <div className="mx-auto max-w-7xl">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl"
-        >
-          Skills
-        </motion.h2>
+        <h2 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+          <MaskWords text="Skills" />
+        </h2>
 
         <motion.p
           initial={{ opacity: 0 }}

@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import MaskWords from "@/components/MaskWords";
 
 const projects = [
   { title: "Portfolio", desc: "This site. Next.js, SVG art, scroll animations.", tags: ["Next.js", "SVG", "Motion"] },
@@ -19,14 +20,9 @@ export default function Projects() {
   return (
     <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16" ref={ref}>
       <div className="mx-auto max-w-7xl">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl"
-        >
-          Selected work
-        </motion.h2>
+        <h2 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+          <MaskWords text="Selected work" />
+        </h2>
 
         <div className="mt-10 md:mt-14">
           {projects.map((p, i) => (
