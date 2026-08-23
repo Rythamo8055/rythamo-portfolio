@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ScrollProgress from "@/components/ScrollProgress";
+import LoadingScreen from "@/components/LoadingScreen";
+import CustomCursor from "@/components/CustomCursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -99,9 +102,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               jobTitle: "Full-Stack Developer",
               description:
                 "Full-stack developer, open-source contributor, and creative technologist.",
-              sameAs: [
-                "https://github.com/rythamo",
-              ],
+              sameAs: ["https://github.com/rythamo"],
               knowsAbout: [
                 "Web Development",
                 "Full-Stack Development",
@@ -109,13 +110,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 "Next.js",
                 "TypeScript",
                 "Node.js",
+                "Three.js",
                 "Open Source",
               ],
             }),
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="noise min-h-full flex flex-col">
+        <LoadingScreen />
+        <ScrollProgress />
+        <CustomCursor />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

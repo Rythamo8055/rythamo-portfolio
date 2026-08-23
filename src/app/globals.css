@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #09090b;
-  --color-foreground: #fafafa;
-  --color-accent: #6d28d9;
-  --color-accent-light: #8b5cf6;
-  --color-muted: #a1a1aa;
-  --color-card: #18181b;
-  --color-border: #27272a;
+  --color-background: #050510;
+  --color-foreground: #f0f0f5;
+  --color-accent: #7c3aed;
+  --color-accent-light: #a78bfa;
+  --color-accent-dim: #4c1d95;
+  --color-muted: #8888a0;
+  --color-card: #0d0d1a;
+  --color-card-hover: #12122a;
+  --color-border: #1a1a2e;
+  --color-glow: rgba(124, 58, 237, 0.4);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -20,6 +23,7 @@ body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
 ::selection {
@@ -27,37 +31,168 @@ body {
   color: white;
 }
 
+/* ─── Gradient text ─── */
 .gradient-text {
-  background: linear-gradient(135deg, #6d28d9, #a78bfa, #c4b5fd);
+  background: linear-gradient(135deg, #7c3aed, #a78bfa, #c4b5fd, #7c3aed);
+  background-size: 200% 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: gradient-shift 4s ease infinite;
 }
 
-.glow {
-  box-shadow: 0 0 40px rgba(109, 40, 217, 0.15);
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
-.card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* ─── Glow effects ─── */
+.glow-sm { box-shadow: 0 0 20px rgba(124, 58, 237, 0.15); }
+.glow-md { box-shadow: 0 0 40px rgba(124, 58, 237, 0.2); }
+.glow-lg { box-shadow: 0 0 80px rgba(124, 58, 237, 0.25); }
+
+.text-glow {
+  text-shadow: 0 0 40px rgba(124, 58, 237, 0.5), 0 0 80px rgba(124, 58, 237, 0.2);
 }
 
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(109, 40, 217, 0.1);
+/* ─── Card effects ─── */
+.card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
 }
 
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.card-3d-inner {
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-style: preserve-3d;
 }
 
-.animate-fade-in {
-  animation: fade-in 0.6s ease-out forwards;
+.card-3d:hover .card-3d-inner {
+  transform: translateZ(20px);
 }
 
-.animate-delay-100 { animation-delay: 0.1s; }
-.animate-delay-200 { animation-delay: 0.2s; }
-.animate-delay-300 { animation-delay: 0.3s; }
-.animate-delay-400 { animation-delay: 0.4s; }
-.animate-delay-500 { animation-delay: 0.5s; }
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent-dim);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ─── Noise overlay ─── */
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ─── Animated grid background ─── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(124, 58, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ─── Section divider ─── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-dim), transparent);
+}
+
+/* ─── Loading screen ─── */
+@keyframes loader-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.loader-dot {
+  animation: loader-pulse 1.4s ease-in-out infinite;
+}
+
+.loader-dot:nth-child(2) { animation-delay: 0.2s; }
+.loader-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ─── Skill bar fill ─── */
+@keyframes fill-bar {
+  from { width: 0%; }
+}
+
+.skill-bar-fill {
+  animation: fill-bar 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* ─── Float animation ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* ─── Typing cursor ─── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typing-cursor::after {
+  content: "|";
+  animation: blink 1s step-end infinite;
+  color: var(--color-accent-light);
+  margin-left: 2px;
+}
+
+/* ─── Marquee ─── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* ─── Magnetic button ─── */
+.magnetic-btn {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ─── Orbit animation for skills ─── */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(140px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(140px) rotate(-360deg); }
+}
+
+.orbit-item {
+  animation: orbit 20s linear infinite;
+}
+
+.orbit-item:nth-child(2) { animation-delay: -2.5s; }
+.orbit-item:nth-child(3) { animation-delay: -5s; }
+.orbit-item:nth-child(4) { animation-delay: -7.5s; }
+.orbit-item:nth-child(5) { animation-delay: -10s; }
+.orbit-item:nth-child(6) { animation-delay: -12.5s; }
+.orbit-item:nth-child(7) { animation-delay: -15s; }
+.orbit-item:nth-child(8) { animation-delay: -17.5s; }
